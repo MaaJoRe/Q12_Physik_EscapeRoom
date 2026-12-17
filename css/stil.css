@@ -1,0 +1,113 @@
+/* Rot-weißes Budentuch, Winternacht, Schnee */
+@font-face{font-family:"Zilla Slab";font-weight:600;src:url(../fonts/zilla-slab-latin-600-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Zilla Slab";font-weight:700;src:url(../fonts/zilla-slab-latin-700-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Source Sans 3";font-weight:400;src:url(../fonts/source-sans-3-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Source Sans 3";font-weight:700;src:url(../fonts/source-sans-3-latin-700-normal.woff2) format("woff2");font-display:swap}
+:root{--nacht:#14264A;--tinte:#1B2B4B;--grau:#4C5D7B;--schnee:#E9EFF5;--weiss:#FBFCFE;--linie:#B4C1D3;--tuch:#B42B30;--rotd:#98232A;--licht:#FFCB57;--tanne:#17614C}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--schnee);color:var(--tinte);font:400 1.125rem/1.5 "Source Sans 3",system-ui,sans-serif}
+.nb{white-space:nowrap}
+h1,h2,h3,dt{font-family:"Zilla Slab",Georgia,serif;font-weight:600;line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:clamp(1.9rem,3.4vw,2.6rem);font-weight:700}h1:focus,h2:focus{outline:none}
+p{margin:0 0 .75em}a{color:var(--rotd);text-underline-offset:.2em}
+:focus-visible{outline:3px solid #2F62B5;outline-offset:3px;border-radius:3px}
+.klein{font-size:1rem;color:var(--grau)}.lead{font-size:1.3rem;line-height:1.45}
+small{font-size:.9em;font-weight:400}.katex{font-size:1.08em}
+
+/* Markt */
+#kopf{position:relative;background:linear-gradient(#0D1A36,#1C3360 85%);color:#fff;overflow:hidden}
+.markt{display:block;width:100%;height:clamp(9.5rem,15vw,12.5rem)}
+[data-seite=start] .markt,[data-seite=ende] .markt,[data-seite=finale] .markt{height:clamp(11rem,21vw,19rem)}
+.holz{fill:#4A3427}.an .holz{fill:#8C5A33}.theke{fill:#5F4330}.an .theke{fill:#B97A45}.fuge{stroke:#3A281D;stroke-width:1.2;opacity:.6}
+.innen{fill:#13203B;transition:fill .5s}.an .innen{fill:#FFD877}
+.bude{filter:brightness(.62) saturate(.75);transition:filter .5s}.bude.an{filter:none}
+.schnee{fill:#F4F8FC}
+.birne{fill:#3B4F78}.birne.an{fill:var(--licht);stroke:var(--licht);stroke-width:5;stroke-opacity:.28}
+.stern{fill:#3F5787}.schein{opacity:0}.zuend .stern{fill:var(--licht)}.zuend .schein{opacity:.75}
+.zuend .stern{animation:zuenden 1.6s ease-out}.zuend .schein{animation:scheinen 1.6s ease-out}
+@keyframes zuenden{0%,20%,34%{fill:#3F5787}26%,42%,100%{fill:var(--licht)}}
+@keyframes scheinen{0%{opacity:0}60%{opacity:1}100%{opacity:.75}}
+#anzeige{display:none}
+.imSpiel #anzeige{position:absolute;inset:0 0 auto;display:flex;justify-content:space-between;align-items:flex-start;padding:.6rem 1.5rem;max-width:82rem;margin:0 auto;text-shadow:0 1px 4px #0D1A36,0 0 10px #0D1A36}
+.zeit{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 .7rem}#uhr{font:700 2.5rem/1 "Zilla Slab",serif;font-variant-numeric:tabular-nums lining-nums}#uhr.knapp{color:var(--licht)}
+#uhrtext,#stand,#aufschlag{font-size:1.05rem}#stand,#aufschlag{display:block;text-align:right}#aufschlag{color:var(--licht)}
+.rechts{display:flex;gap:1rem;align-items:flex-start}
+#code{display:flex;gap:.3rem}.ziffer{width:2.3rem;height:2.7rem;display:grid;place-items:center;border-radius:3px;background:#0D1A36;border:1.5px solid #5A719F;font:700 1.6rem/1 "Zilla Slab",serif;font-variant-numeric:lining-nums;color:#A9BAD8;text-shadow:none}
+.ziffer.da{background:var(--licht);border-color:var(--licht);color:var(--nacht)}
+
+main{max-width:78rem;margin:0 auto;padding:1.4rem 1.5rem 4rem}
+/* Bedienelemente */
+button,input,select{font:inherit;color:inherit}
+.knopfreihe{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;margin:.5rem 0 1rem}
+.haupt,.neben{display:inline-block;cursor:pointer;text-decoration:none;border-radius:4px;padding:.55rem 1.15rem;min-height:2.9rem;border:1.5px solid var(--tuch)}
+.haupt{background:var(--tuch);color:#fff;font-weight:700}.haupt:hover{background:var(--rotd)}
+.neben{background:var(--weiss);color:var(--tinte);border-color:var(--linie)}.neben:hover{border-color:var(--tuch)}
+button:disabled{opacity:.55;cursor:default}
+input:not([type=radio]),select{background:#fff;border:1.5px solid #8494AC;border-radius:3px;padding:.45rem .7rem;min-height:2.9rem}
+#team{flex:1 1 12rem;min-width:0}form label{display:block}
+
+/* Start */
+.titelblatt h1{font-size:clamp(2.2rem,5vw,3.6rem);margin:.25rem 0 1rem}
+.zwei{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:1rem 3.5rem}
+.regeln{margin:0;display:grid;gap:.8rem;align-content:start}.regeln dt{font-size:1.25rem}.regeln dd{margin:0;color:var(--grau)}
+
+/* Wege und Gassen */
+.weg{display:flex;flex-wrap:wrap;gap:.25rem 1.5rem;margin-bottom:1.1rem;color:#5F6F8A}
+.weg a{color:var(--tinte);text-decoration:none;padding:.15rem 0;border-bottom:3px solid transparent}.weg span{padding:.15rem 0}
+.weg a[aria-current]{border-color:var(--tuch);font-weight:700}.weg a:hover{color:var(--rotd)}
+.raumkopf{margin-bottom:.8rem}.thema{color:var(--grau);margin:.15rem 0 0}
+.einleitung{max-width:44rem;font-size:1.25rem;line-height:1.45}
+.szene{display:flex;flex-wrap:wrap;gap:1.5rem;margin:1.25rem 0 1.5rem}
+.objekt{flex:0 1 19rem;background:var(--nacht);color:#fff;text-decoration:none;border-radius:4px;overflow:hidden;text-align:center;padding:1.25rem 1rem 1rem;display:grid;gap:.1rem}
+.geraet{width:100%;display:block;margin-bottom:.5rem}.objekt:hover .bude:not(.an){filter:brightness(.85)}
+.oname{font:600 1.5rem/1.2 "Zilla Slab",serif}.objekt:hover .oname{text-decoration:underline;text-underline-offset:.2em}
+.ostatus{color:#B7C6E0}.an>.ostatus{color:var(--licht)}
+.plan,.tuer p{max-width:44rem;color:var(--grau)}
+
+/* Rätsel */
+.blatt{display:grid;gap:1.25rem 2.5rem;margin-bottom:1.25rem}.mitBild .blatt{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:start}
+.angabe{max-width:44rem}
+figure{margin:0;background:var(--weiss);border-radius:4px;padding:1rem;display:flex;flex-direction:column;align-items:center}
+.rollen{margin:1rem 0 0;display:grid;gap:.45rem}.rollen div{display:grid;grid-template-columns:4rem 1fr}.rollen dd{margin:0}
+.rollen dt{font-size:1.15rem;line-height:1.45;color:var(--rotd)}.rollen div+div dt{color:#2A5BAF}
+#schloss{border-top:1.5px solid var(--linie);padding-top:1.1rem}
+.felder{display:grid;grid-template-columns:repeat(auto-fit,minmax(13.5rem,1fr));gap:.9rem 1.75rem;margin-bottom:1rem;align-items:end}
+.feld{min-width:0}.feld label{margin-bottom:.25rem}.ein{display:flex;align-items:center;gap:.5rem}.ein input{width:100%;max-width:9rem}.ein select{width:100%;min-width:0}.einheit{flex:none}
+.feld.richtig input,.feld.richtig select{border-color:var(--tanne);background:#EAF5EF}.feld.falsch input{border-color:var(--tuch);background:#FCEFEE}
+.feld.richtig label::after{content:" ✓";color:var(--tanne);font-weight:700}
+#schloss :disabled:not(button){opacity:1;color:var(--tinte);-webkit-text-fill-color:var(--tinte)}
+#meldung:not(:empty){padding:.8rem 1rem;border-radius:4px;background:var(--weiss);border-left:5px solid var(--licht);max-width:46rem;margin-bottom:1rem}
+#meldung.fehl{border-color:var(--tuch)}#meldung p:last-child{margin:0}
+.hilfe{max-width:46rem;margin-bottom:1rem}.hilfe h2,.merke h3{font-size:1.25rem;margin-bottom:.25rem}
+#erfolg h2{font-size:1.8rem;color:var(--tanne);margin-bottom:.6rem}
+.merke{background:#FFF1CB;padding:1rem 1.25rem;border-radius:4px;max-width:46rem;margin-bottom:1rem}.merke p{margin:0}
+details{max-width:46rem;margin-bottom:1rem}summary{cursor:pointer;color:var(--rotd);margin-bottom:.5rem}
+.zurueck{margin-top:1.25rem}.offen .zurueck{display:none}
+
+/* Zeichnungen */
+.graph{width:100%;height:auto;fill:none;font:400 15px "Source Sans 3",sans-serif}
+.graph text{fill:var(--tinte);stroke:none}.graph .kursiv{font:italic 400 19px Georgia,"Times New Roman",serif}.graph .tief{font-size:12px;font-style:normal}
+.graph .fett{paint-order:stroke;stroke:var(--weiss);stroke-width:5;stroke-linejoin:round;font-weight:700;font-size:17px}.graph .gross{font-size:26px;font-weight:700}.graph .rott{fill:var(--rotd)}.graph .gruent{fill:var(--tanne)}
+.rahmen{fill:#fff;stroke:var(--linie)}.marke{fill:var(--nacht)}.graph .market{fill:#fff;font-weight:700}
+.feld path,path.feld{stroke:#2A5BAF;stroke-width:1.7}path.feld.spitze{fill:#2A5BAF;stroke:none}.feld.blass{opacity:.5}
+.neutral{fill:#6B7A92}.plus{fill:var(--tuch)}.minus{fill:#2A5BAF}.vz{stroke:#fff;stroke-width:2.2}
+.platte{stroke:var(--tinte);stroke-width:6}.platte.blau{stroke:#2A5BAF}.platte.rotp{stroke:var(--tuch)}.platteF{fill:#C3CFDF;stroke:var(--tinte);stroke-width:1.8}
+.kabel,.mass{stroke:var(--tinte);stroke-width:1.8}.gitter{stroke:#C5D0DE;stroke-width:1}.achse{stroke:var(--tinte);stroke-width:1.5}.achse.spitze{fill:var(--tinte);stroke:none}
+.kurve{stroke:var(--tuch);stroke-width:2.8}.rot{stroke:var(--tuch)}.gruen{stroke:var(--tanne)}.dick{stroke-width:3.4}.rot.spitze{fill:var(--tuch);stroke:none}.gruen.spitze{fill:var(--tanne);stroke:none}
+.winkel{stroke:var(--tinte);stroke-width:1.5}.winkelp,.punkt{fill:var(--tinte)}
+.bahn{stroke:var(--tinte);stroke-width:2.2;stroke-dasharray:7 5}.bahn.weg{opacity:.25}.bahn.richtig{stroke:#D98A00;stroke-width:4;stroke-dasharray:none}
+
+/* Ende */
+.ende h1{font-size:clamp(2.2rem,5vw,3.4rem);margin-bottom:.75rem}.ende .lead{max-width:46rem}
+.bilanz{display:flex;flex-wrap:wrap;gap:.5rem 2.25rem;margin:1.25rem 0 0}.bilanz dt{color:var(--grau);font:inherit}.bilanz dd{margin:0;font:600 1.5rem/1.2 "Zilla Slab",serif;font-variant-numeric:lining-nums}
+.protokoll{margin-top:2.25rem;max-width:52rem}.protokoll h2{font-size:1.8rem;margin-bottom:.3rem}.protokoll h3{font-size:1.35rem;margin:1.2rem 0 .4rem}
+.protokoll ul{list-style:none;padding:0;margin:0}.protokoll li{padding:.5rem 0;border-top:1px solid var(--linie)}.protokoll li p{margin:0}.protokoll .h2 b,.protokoll .h3 b{color:var(--rotd)}
+
+@media (max-width:52rem){
+  .zwei,.mitBild .blatt{grid-template-columns:1fr}
+  .objekt{flex:1 1 13rem}main{padding:1.1rem 1.1rem 3rem}
+}
+@media (max-width:34rem){.imSpiel #anzeige{padding:.5rem .8rem}#uhr{font-size:1.9rem}#uhrtext,#aufschlag{font-size:.95rem}.rechts{flex-direction:column-reverse;align-items:flex-end;gap:.2rem}.ziffer{width:1.8rem;height:2rem;font-size:1.2rem}.markt{height:10rem}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{#kopf,.nichtDruck{display:none!important}body{background:#fff;color:#000;font-size:11pt}main{padding:0}.ende h1{font-size:20pt}.lead{font-size:12pt}.protokoll{margin-top:1rem}.protokoll li{break-inside:avoid;padding:.3rem 0}}
